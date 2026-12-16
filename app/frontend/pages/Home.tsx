@@ -24,7 +24,10 @@ export default function Home() {
             <a href="https://firstindex.com">FirstIndex</a> - Get named when buyers ask AI
           </li>
           <li>
-            <a href="https://knockoff.co">Knockoff</a> - Brand protection for eCommerce
+            <a href="https://knockoff.co">Knockoff</a> - Amazon, without the knockoffs
+          </li>
+          <li>
+            <a href="https://nurb.app">Nurb</a> - AI modeling for 3D printing
           </li>
           <li>
             <a href="https://granite.co">Granite</a> - A vault that knows your documents

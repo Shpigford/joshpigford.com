@@ -1,6 +1,6 @@
 class PagesController < ApplicationController
   def home
-    set_meta(description: "Josh Pigford, founder of FirstIndex and Knockoff. Explore what I’m building and browse past projects.")
+    set_meta(description: "Josh Pigford, founder of FirstIndex, Knockoff, Nurb and more! Explore what I’m building and browse past projects.")
     render inertia: "Home"
   end
 
