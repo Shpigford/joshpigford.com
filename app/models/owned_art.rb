@@ -17,10 +17,17 @@ class OwnedArt < ApplicationRecord
     image_url&.sub(IPFS_PREFIX, "https://gateway.pinata.cloud/ipfs/")
   end
 
-  def thumbnail_url
+  def preview_path
     return unless blockchain == "tezos" && image_url&.match?(IPFS_PREFIX)
 
-    "https://assets.objkt.media/file/assets-003/#{contract_address}/#{token_id}/thumb400"
+    # Key by the IPFS content and path so gateway changes reuse the same preview.
+    key = Digest::SHA256.hexdigest(image_url.sub(IPFS_PREFIX, ""))
+    "art-previews/#{key}.webp"
+  end
+
+  def thumbnail_url
+    path = preview_path
+    "/#{path}" if path && Rails.public_path.join(path).file?
   end
 
   def attributes_list

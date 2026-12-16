@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export interface ArtMediaProps {
   name: string
@@ -10,8 +10,19 @@ export interface ArtMediaProps {
 export default function ArtMedia({ art, grid = false }: { art: ArtMediaProps; grid?: boolean }) {
   const { name, imageUrl, thumbnailUrl, animationUrl } = art
   const [failed, setFailed] = useState(0)
-  const images = grid ? [thumbnailUrl, imageUrl] : [imageUrl, thumbnailUrl]
-  const src = [animationUrl, ...images].filter(Boolean)[failed]
+  const [fullSize, setFullSize] = useState(false)
+  const src = [animationUrl, thumbnailUrl, imageUrl].filter(Boolean)[failed]
+
+  // Keep the local preview visible while the original loads, even if IPFS fails.
+  useEffect(() => {
+    if (grid || !thumbnailUrl || !imageUrl || src !== thumbnailUrl) return
+
+    const original = new Image()
+    original.onload = () => setFullSize(true)
+    original.src = imageUrl
+    return () => { original.onload = null }
+  }, [grid, thumbnailUrl, imageUrl, src])
+
   const className = grid
     ? 'w-full aspect-square object-cover rounded-lg shadow-md hover:shadow-xl transition-shadow my-2'
     : 'w-full rounded-lg shadow-xl'
@@ -42,7 +53,7 @@ export default function ArtMedia({ art, grid = false }: { art: ArtMediaProps; gr
 
   return (
     <img
-      src={src}
+      src={fullSize && imageUrl ? imageUrl : src}
       alt={name}
       loading={grid ? 'lazy' : 'eager'}
       className={className}
