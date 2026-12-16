@@ -4,7 +4,7 @@ class BooksController < ApplicationController
   def index
     @fiction = Book.where(category: "Fiction").order(title: :asc)
     @nonfiction = Book.where(category: "Nonfiction").order(title: :asc)
-    set_meta(title: "Books")
+    set_meta(title: "Books", description: "Fiction and nonfiction books I recommend, with links to each book.")
     render inertia: "Books/Index", props: {
       fiction: @fiction.map { |book| { id: book.id, title: book.title, link: book.link } },
       nonfiction: @nonfiction.map { |book| { id: book.id, title: book.title, link: book.link } }

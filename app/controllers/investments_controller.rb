@@ -3,7 +3,7 @@ class InvestmentsController < ApplicationController
 
   def index
     @investments = Investment.all.order(year: :desc)
-    set_meta(title: "Investments")
+    set_meta(title: "Investments", description: "The startups I’ve invested in since I started making small investments in 2021.")
     render inertia: "Investments/Index", props: {
       investments: @investments.map do |investment|
         {

@@ -3,7 +3,7 @@ class PodcastsController < ApplicationController
 
   def index
     @podcasts = Podcast.all.order(name: :asc)
-    set_meta(title: "Podcasts")
+    set_meta(title: "Podcasts", description: "Podcasts I recommend, from regularly updated shows to short, one-off series.")
     render inertia: "Podcasts/Index", props: {
       podcasts: @podcasts.map do |podcast|
         {

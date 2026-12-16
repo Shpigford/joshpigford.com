@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   inertia_share do
     {
+      meta: page_meta,
       auth: {
         user: current_user && { id: current_user.id, email: current_user.email }
       }
@@ -38,10 +39,22 @@ class ApplicationController < ActionController::Base
     reset_session
   end
 
-  # Server-rendered meta tags for the initial page load (see layouts/application.html.erb).
-  def set_meta(title: nil, description: nil, image: nil)
-    @meta_title = title
-    @meta_description = description
-    @meta_image = image
+  # Share the initial Rails head with Inertia for subsequent visits.
+  def set_meta(title: nil, description:, path: request.path, image: nil, type: "website")
+    title = title ? "#{title} - Josh Pigford" : "Josh Pigford"
+    description = description.to_s.squish.truncate(160, separator: " ")
+    image = image.presence || "https://joshpigford.com/meta.png"
+    @page_meta = {
+      "title" => title, "description" => description,
+      "og:url" => "https://joshpigford.com#{path}", "og:type" => type,
+      "og:title" => title, "og:description" => description, "og:image" => image,
+      "twitter:card" => "summary_large_image", "twitter:title" => title,
+      "twitter:description" => description, "twitter:image" => image
+    }
   end
+
+  def page_meta
+    @page_meta || { "robots" => "noindex" }
+  end
+  helper_method :page_meta
 end

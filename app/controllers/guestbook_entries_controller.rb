@@ -3,7 +3,7 @@ class GuestbookEntriesController < ApplicationController
 
   def index
     entries = GuestbookEntry.visible
-    set_meta(title: "Guestbook")
+    set_meta(title: "Guestbook", description: "Leave a message in Josh Pigford’s guestbook and see who else has stopped by.")
 
     props = {
       entries: entries.map { |entry| entry_props(entry) },

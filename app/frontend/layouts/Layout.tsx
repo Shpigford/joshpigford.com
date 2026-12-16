@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react'
+import { Head, Link, usePage } from '@inertiajs/react'
 import type { ReactNode } from 'react'
 import type { SharedProps } from '@/types'
 
@@ -9,10 +9,21 @@ export default function Layout({
   children: ReactNode
   fullWidth?: boolean
 }) {
-  const { auth } = usePage<SharedProps>().props
+  const { component, props: { auth, meta } } = usePage<SharedProps>()
+  const SiteName = component === 'Home' ? 'h1' : 'div'
 
   return (
     <>
+      <Head>
+        {meta['og:url'] && <link head-key="canonical" rel="canonical" href={meta['og:url']} />}
+        {Object.entries(meta).map(([key, content]) =>
+          key.startsWith('og:') ? (
+            <meta key={key} head-key={key} property={key} content={content} />
+          ) : (
+            <meta key={key} head-key={key} name={key} content={content} />
+          ),
+        )}
+      </Head>
       {auth.user && (
         <div className="absolute top-0 right-0 px-4 py-2 text-black bg-gold-400">
           <Link href="/session" method="delete" as="button">
@@ -29,7 +40,7 @@ export default function Layout({
         </Link>
         <div>
           <header className="mb-10 font-serif prose dark:prose-invert max-w-none">
-            <h1 className="mb-3 text-6xl font-light tracking-tight">Josh Pigford</h1>
+            <SiteName className="mb-3 text-6xl font-light tracking-tight">Josh Pigford</SiteName>
 
             <p className="text-xl">
               <Link href="/">Home</Link> / <Link href="/articles">Articles</Link> /{' '}

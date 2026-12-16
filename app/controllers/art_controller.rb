@@ -19,7 +19,7 @@ class ArtController < ApplicationController
       owned_arts.order(Arel.sql('RANDOM()'))
     end
 
-    set_meta(title: "Art")
+    set_meta(title: "Art", description: "Browse the digital art and NFTs I’ve collected over the years, by name, collection, or blockchain.")
     render inertia: "Art/Index", props: {
       sortBy: @sort_by,
       ownedArts: owned_arts.map do |art|
@@ -38,7 +38,10 @@ class ArtController < ApplicationController
 
   def owned_show
     @owned_art = OwnedArt.find(params[:id])
-    set_meta(title: @owned_art.name, image: @owned_art.image_url)
+    if @owned_art.visible?
+      set_meta(title: @owned_art.name, image: @owned_art.image_url, path: owned_art_path(@owned_art),
+               description: @owned_art.description.presence || "#{@owned_art.name} from Josh Pigford’s art collection.")
+    end
     render inertia: "Art/OwnedShow", props: {
       ownedArt: {
         param: @owned_art.to_param,
@@ -61,8 +64,8 @@ class ArtController < ApplicationController
   end
 
   def made_show
-    @made_art = MadeArt.find_by(slug: params[:id])
-    set_meta(title: @made_art.title)
+    @made_art = MadeArt.find_by!(slug: params[:id])
+    set_meta(title: @made_art.title, description: @made_art.description.presence || "#{@made_art.title} by Josh Pigford.")
     render inertia: "Art/MadeShow", props: {
       madeArt: {
         param: @made_art.to_param,

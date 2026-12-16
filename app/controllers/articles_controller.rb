@@ -3,22 +3,23 @@ class ArticlesController < ApplicationController
 
   def index
     @articles = Article.all.order(publish_at: :desc)
-    set_meta(title: "Articles")
+    set_meta(title: "Articles", description: "Read articles by Josh Pigford about building companies and making software.")
     render inertia: "Articles/Index", props: {
       articles: @articles.map { |article| { title: article.title, slug: article.slug } }
     }
   end
 
   def show
-    @article = Article.find_by(slug: params[:id])
-    set_meta(title: @article.title)
+    @article = Article.find_by!(slug: params[:id])
+    body_html = helpers.markdown(@article.body)
+    set_meta(title: @article.title, description: Nokogiri::HTML5.fragment(body_html).text, type: "article")
     render inertia: "Articles/Show", props: {
       article: {
         title: @article.title,
         slug: @article.slug,
         publishAt: @article.publish_at.strftime("%B %-d, %Y"),
         publishAtIso: @article.publish_at.strftime("%Y-%m-%d"),
-        bodyHtml: helpers.markdown(@article.body)
+        bodyHtml: body_html
       }
     }
   end
