@@ -8,13 +8,13 @@ class NftMediaTest < ActiveSupport::TestCase
     @media = Nft::Media.new(@art)
   end
 
-  test "only a complete production configuration opts into R2" do
+  test "production requires R2 and never falls back to disk" do
     env = %w[CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_ACCESS_KEY_ID CLOUDFLARE_SECRET_ACCESS_KEY CLOUDFLARE_BUCKET].index_with("set")
     assert_equal "cloudflare", Nft::Media.storage_service(env: env, production: true)
     assert_equal "test", Nft::Media.storage_service(env: env, production: false)
-    assert_equal "test", Nft::Media.storage_service(env: {}, production: true)
     env.each_key do |key|
-      assert_equal "test", Nft::Media.storage_service(env: env.merge(key => " "), production: true)
+      error = assert_raises(ArgumentError) { Nft::Media.storage_service(env: env.merge(key => " "), production: true) }
+      assert_includes error.message, key
     end
   end
 
