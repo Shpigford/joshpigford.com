@@ -35,7 +35,7 @@ export default function ArtIndex({
       <p className="mt-0 text-lg">
         Digital art and NFTs that I've collected over the years. You can check out art that I've
         made as well as purchase pieces from my collection on{' '}
-        <a href="https://objkt.com/@joshpigford" className="text-gold">
+        <a href="https://objkt.com/users/tz1UL8WZFehWzDLzdAzHHW6ELcUngSP9m1T5" className="text-gold">
           Objkt
         </a>{' '}
         and{' '}
