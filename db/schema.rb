@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_09_184728) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -110,10 +110,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_09_184728) do
     t.datetime "created_at", null: false
     t.text "description"
     t.string "external_url"
+    t.boolean "held", default: true, null: false
     t.string "image_url"
     t.datetime "last_synced_at"
     t.jsonb "metadata"
     t.string "name"
+    t.boolean "spam", default: false, null: false
     t.string "token_id"
     t.string "token_type"
     t.datetime "updated_at", null: false

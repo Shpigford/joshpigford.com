@@ -20,7 +20,9 @@ export default function ArtMedia({ art, grid = false }: { art: ArtMediaProps; gr
     const original = new Image()
     original.onload = () => setFullSize(true)
     original.src = imageUrl
-    return () => { original.onload = null }
+    return () => {
+      original.onload = null
+    }
   }, [grid, thumbnailUrl, imageUrl, src])
 
   const className = grid
@@ -39,7 +41,7 @@ export default function ArtMedia({ art, grid = false }: { art: ArtMediaProps; gr
     return (
       <video
         src={src}
-        poster={imageUrl ?? undefined}
+        poster={thumbnailUrl ?? imageUrl ?? undefined}
         controls={!grid}
         autoPlay
         loop

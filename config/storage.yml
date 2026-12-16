@@ -12,6 +12,8 @@ cloudflare:
   access_key_id: <%= ENV['CLOUDFLARE_ACCESS_KEY_ID'] %>
   secret_access_key: <%= ENV['CLOUDFLARE_SECRET_ACCESS_KEY'] %>
   region: auto
+  # Active Storage supplies Content-MD5. R2 rejects a second checksum.
+  request_checksum_calculation: when_required
   bucket: <%= ENV['CLOUDFLARE_BUCKET'] %>
 # Use bin/rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
 # amazon:
