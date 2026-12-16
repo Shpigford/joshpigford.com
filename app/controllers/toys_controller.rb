@@ -2,7 +2,7 @@ class ToysController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
 
   def index
-    set_meta(title: "Toys")
+    set_meta(title: "Toys", description: "My designer toy collection and how a collecting habit led to starting Fugitive Toys.")
     render inertia: "Toys/Index"
   end
 
@@ -11,8 +11,9 @@ class ToysController < ApplicationController
   end
 
   def show
-    @toy = Toy.find_by(id: params[:id])
-    set_meta(title: @toy.name)
+    @toy = Toy.find(params[:id])
+    set_meta(title: @toy.name, path: toy_path(@toy),
+             description: @toy.description.presence || "#{@toy.name} from Josh Pigford’s designer toy collection.")
     render inertia: "Toys/Show", props: {
       toy: {
         param: @toy.to_param,

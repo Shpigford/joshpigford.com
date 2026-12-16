@@ -3,7 +3,7 @@ class ProjectsController < ApplicationController
 
   def index
     @projects = Project.order(year: :asc, created_at: :asc)
-    set_meta(title: "Projects")
+    set_meta(title: "Projects", description: "A timeline of companies, side projects, and experiments I’ve started, including what happened to each one.")
     render inertia: "Projects/Index", props: {
       projects: @projects.map do |project|
         {
@@ -22,8 +22,8 @@ class ProjectsController < ApplicationController
   end
 
   def show
-    @project = Project.find_by(slug: params[:id])
-    set_meta(title: @project.name)
+    @project = Project.find_by!(slug: params[:id])
+    set_meta(title: @project.name, description: @project.description)
     render inertia: "Projects/Show", props: {
       project: {
         name: @project.name,

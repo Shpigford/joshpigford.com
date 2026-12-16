@@ -1,4 +1,5 @@
 export interface SharedProps {
+  meta: Record<string, string>
   auth: {
     user: { id: number; email: string } | null
   }

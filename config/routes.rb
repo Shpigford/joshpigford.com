@@ -31,5 +31,6 @@ Rails.application.routes.draw do
   
   get "up" => "rails/health#show", as: :rails_health_check
 
+  get "sitemap.xml", to: "pages#sitemap", defaults: { format: :xml }, as: :sitemap
   root "pages#home"
 end
