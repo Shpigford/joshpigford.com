@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website/portfolio for Josh Pigford built with Ruby on Rails 7.1, featuring content management for articles, projects, investments, podcasts, books, and toys.
+Personal website/portfolio for Josh Pigford built with Ruby on Rails 7.1, featuring content management for projects, investments, podcasts, books, and toys.
 
 ## Essential Commands
 
@@ -15,8 +15,8 @@ Personal website/portfolio for Josh Pigford built with Ruby on Rails 7.1, featur
 
 **Testing:**
 - `bin/rails test` - Run full test suite
-- `bin/rails test test/models/article_test.rb` - Run specific test file
-- `bin/rails test test/models/article_test.rb:5` - Run specific test line
+- `bin/rails test test/models/project_test.rb` - Run specific test file
+- `bin/rails test test/models/project_test.rb:5` - Run specific test line
 
 **Database:**
 - `bin/rails db:migrate` - Run pending migrations
@@ -42,13 +42,12 @@ Each content type follows a similar pattern with:
 - Views in `app/views/[resource]/`
 - Admin routes under `/admin/[resource]`
 
-Main content types: articles, projects, investments, podcasts, books, toys
+Main content types: projects, investments, podcasts, books, toys
 
 ### Frontend Architecture
 - **Hotwire Stack**: Stimulus.js for JavaScript behavior, Turbo for navigation
 - **Tailwind CSS**: Custom configuration with Inter font and gold color palette
 - **Importmap**: JavaScript module management without webpack
-- **Markdown**: Redcarpet gem for content rendering
 
 ### File Storage
 Active Storage configured with AWS S3:

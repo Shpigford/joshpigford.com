@@ -11,17 +11,8 @@ class SeoTest < ActionDispatch::IntegrationTest
     assert_equal "https://joshpigford.com/projects", response.parsed_body.dig("props", "meta", "og:url")
   end
 
-  test "article descriptions use plain text from the article" do
-    article = articles(:one)
-    article.update!(slug: "plain-text", body: "Some **words** & more.")
-    get article_path(article)
-    assert_select 'meta[property="og:type"][content="article"]'
-    assert_select 'meta[name="description"][content="Some words & more."]'
-    assert_select "title", "#{article.title} - Josh Pigford"
-  end
-
   test "missing content returns a real 404" do
-    get article_path("missing")
+    get project_path("missing")
     assert_response :not_found
   end
 
@@ -38,7 +29,7 @@ class SeoTest < ActionDispatch::IntegrationTest
     assert_response :success
     urls = Nokogiri::XML(response.body, &:strict).remove_namespaces!.xpath("//loc").map(&:text)
     assert_includes urls, "https://joshpigford.com/"
-    assert_includes urls, "https://joshpigford.com#{article_path(articles(:one))}"
+    assert_empty urls.grep(%r{^https://joshpigford\.com/(articles|guestbook)(/|$)})
     assert_includes urls, "https://joshpigford.com#{project_path(projects(:one))}"
     assert_includes urls, "https://joshpigford.com#{owned_art_path(art)}"
     refute_includes urls, "https://joshpigford.com#{owned_art_path(hidden)}"
