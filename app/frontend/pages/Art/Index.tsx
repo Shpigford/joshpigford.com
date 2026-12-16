@@ -1,14 +1,12 @@
 import { Head, Link, router, usePage } from '@inertiajs/react'
 import { Fragment, type ReactNode } from 'react'
+import ArtMedia, { type ArtMediaProps } from '@/components/ArtMedia'
 import Layout from '@/layouts/Layout'
 import type { SharedProps } from '@/types'
 
-interface OwnedArtListItem {
+interface OwnedArtListItem extends ArtMediaProps {
   id: number
   param: string
-  name: string
-  imageUrl: string | null
-  animationUrl: string | null
   collectionName: string | null
   visible: boolean
 }
@@ -84,28 +82,7 @@ export default function ArtIndex({
               .map((art) => (
                 <div key={art.id} className={`relative group ${art.visible ? '' : 'opacity-50'}`}>
                   <Link href={`/art/owned/${art.param}`} className="block no-thick-link">
-                    {art.animationUrl ? (
-                      <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full aspect-square object-cover rounded-lg shadow-md hover:shadow-xl transition-shadow my-2"
-                      >
-                        <source src={art.animationUrl} type="video/mp4" />
-                        <img
-                          src={art.imageUrl!}
-                          alt={art.name}
-                          className="w-full aspect-square object-cover rounded-lg shadow-md hover:shadow-xl transition-shadow my-2"
-                        />
-                      </video>
-                    ) : (
-                      <img
-                        src={art.imageUrl!}
-                        alt={art.name}
-                        className="w-full aspect-square object-cover rounded-lg shadow-md hover:shadow-xl transition-shadow my-2"
-                      />
-                    )}
+                    <ArtMedia art={art} grid />
                   </Link>
                   <div>
                     <h3 className="font-semibold my-0">

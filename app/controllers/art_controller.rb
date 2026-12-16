@@ -27,7 +27,8 @@ class ArtController < ApplicationController
           id: art.id,
           param: art.to_param,
           name: art.name,
-          imageUrl: art.image_url,
+          imageUrl: art.display_image_url,
+          thumbnailUrl: art.thumbnail_url,
           animationUrl: art.animation_url,
           collectionName: art.collection_name,
           visible: art.visible?
@@ -39,7 +40,7 @@ class ArtController < ApplicationController
   def owned_show
     @owned_art = OwnedArt.find(params[:id])
     if @owned_art.visible?
-      set_meta(title: @owned_art.name, image: @owned_art.image_url, path: owned_art_path(@owned_art),
+      set_meta(title: @owned_art.name, image: @owned_art.display_image_url, path: owned_art_path(@owned_art),
                description: @owned_art.description.presence || "#{@owned_art.name} from Josh Pigford’s art collection.")
     end
     render inertia: "Art/OwnedShow", props: {
@@ -55,7 +56,8 @@ class ArtController < ApplicationController
         tokenId: @owned_art.token_id,
         tokenType: @owned_art.token_type,
         externalUrl: @owned_art.external_url,
-        imageUrl: @owned_art.image_url,
+        imageUrl: @owned_art.display_image_url,
+        thumbnailUrl: @owned_art.thumbnail_url,
         animationUrl: @owned_art.animation_url,
         visible: @owned_art.visible?,
         attributesList: @owned_art.attributes_list
