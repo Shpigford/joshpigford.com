@@ -78,7 +78,7 @@ export default function ArtIndex({
         {ownedArts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {ownedArts
-              .filter((art) => art.imageUrl)
+              .filter((art) => art.imageUrl || art.animationUrl)
               .map((art) => (
                 <div key={art.id} className={`relative group ${art.visible ? '' : 'opacity-50'}`}>
                   <Link href={`/art/owned/${art.param}`} className="block no-thick-link">
