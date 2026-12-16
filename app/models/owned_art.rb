@@ -7,10 +7,9 @@ class OwnedArt < ApplicationRecord
   scope :current, -> { where(held: true, spam: false) }
   scope :visible, -> { current.where(visible: true) }
 
-  MEDIA_SERVICE = Rails.env.production? ? :cloudflare : Rails.application.config.active_storage.service
-  has_one_attached :preview, service: MEDIA_SERVICE
-  has_one_attached :original, service: MEDIA_SERVICE
-  has_one_attached :video, service: MEDIA_SERVICE
+  has_one_attached :preview
+  has_one_attached :original
+  has_one_attached :video
   
   def to_param
     "#{id}-#{name.parameterize}"

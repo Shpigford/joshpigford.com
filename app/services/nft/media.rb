@@ -10,8 +10,19 @@ module Nft
       https://res.cloudinary.com/alchemyapi/
     ].freeze
 
-    def initialize(art)
+    # Resolve storage only on upload. Loading the model must never initialize S3.
+    def self.storage_service(env: ENV, production: Rails.env.production?)
+      return Rails.application.config.active_storage.service.to_s unless production
+
+      %w[CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_ACCESS_KEY_ID CLOUDFLARE_SECRET_ACCESS_KEY CLOUDFLARE_BUCKET].each do |key|
+        raise ArgumentError, "Missing #{key} for NFT uploads" if env[key].blank?
+      end
+      "cloudflare"
+    end
+
+    def initialize(art, service: self.class.storage_service)
       @art = art
+      @service = service
     end
 
     def preview
@@ -53,7 +64,7 @@ module Nft
       blob = ActiveStorage::Blob.create_and_upload!(
         io: StringIO.new(bytes), filename: "art-#{@art.id}.#{type.split('/').last}",
         content_type: type, identify: false, metadata: { source: source, analyzed: true },
-        service_name: OwnedArt::MEDIA_SERVICE.to_s
+        service_name: @service
       )
       attachment.attach(blob)
     end

@@ -8,6 +8,16 @@ class NftMediaTest < ActiveSupport::TestCase
     @media = Nft::Media.new(@art)
   end
 
+  test "production requires R2 and never falls back to disk" do
+    env = %w[CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_ACCESS_KEY_ID CLOUDFLARE_SECRET_ACCESS_KEY CLOUDFLARE_BUCKET].index_with("set")
+    assert_equal "cloudflare", Nft::Media.storage_service(env: env, production: true)
+    assert_equal "test", Nft::Media.storage_service(env: env, production: false)
+    env.each_key do |key|
+      error = assert_raises(ArgumentError) { Nft::Media.storage_service(env: env.merge(key => " "), production: true) }
+      assert_includes error.message, key
+    end
+  end
+
   test "preview is reused across gateway changes and retried after a bad response" do
     image = Rails.public_path.join("icon.png").binread
     @media.stub(:download, image) { @media.preview }

@@ -92,6 +92,9 @@ class ArtController < ApplicationController
   def cached_url(attachment, source)
     return unless attachment.attached? && attachment.blob.metadata["source"] == source
 
+    # Let storage handle byte ranges. The CDN can serve a full cached video on seek.
+    return rails_storage_redirect_url(attachment) if attachment.blob.video?
+
     rails_storage_proxy_url(attachment)
   end
 end

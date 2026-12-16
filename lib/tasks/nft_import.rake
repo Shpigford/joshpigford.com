@@ -25,11 +25,12 @@ namespace :nft do
 
   desc "Cache missing NFT media and retry failed downloads"
   task media: :environment do
+    service = Nft::Media.storage_service
     failures = 0
     %i[preview video original].each do |kind|
       scope = OwnedArt.visible.where.not(last_synced_at: nil).includes("#{kind}_attachment" => :blob)
       scope.find_each do |art|
-        Nft::Media.new(art).public_send(kind)
+        Nft::Media.new(art, service: service).public_send(kind)
       rescue StandardError => error
         failures += 1
         warn "Art #{art.id} #{kind} failed (#{error.class})"
