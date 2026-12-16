@@ -1,5 +1,6 @@
 import { Head, Link, router, usePage } from '@inertiajs/react'
 import type { ReactNode } from 'react'
+import ArtMedia, { type ArtMediaProps } from '@/components/ArtMedia'
 import Layout from '@/layouts/Layout'
 import SimpleFormat from '@/components/SimpleFormat'
 import type { SharedProps } from '@/types'
@@ -10,9 +11,8 @@ interface OwnedArtAttribute {
   value?: string | number | null
 }
 
-interface OwnedArt {
+interface OwnedArt extends ArtMediaProps {
   param: string
-  name: string
   description: string | null
   collectionName: string | null
   blockchain: string | null
@@ -22,8 +22,6 @@ interface OwnedArt {
   tokenId: string | null
   tokenType: string | null
   externalUrl: string | null
-  imageUrl: string | null
-  animationUrl: string | null
   visible: boolean
   attributesList: OwnedArtAttribute[]
 }
@@ -43,20 +41,7 @@ export default function OwnedShow({ ownedArt }: { ownedArt: OwnedArt }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div>
-          {ownedArt.animationUrl ? (
-            <video controls autoPlay loop muted playsInline className="w-full rounded-lg shadow-xl">
-              <source src={ownedArt.animationUrl} type="video/mp4" />
-              {ownedArt.imageUrl && (
-                <img src={ownedArt.imageUrl} alt={ownedArt.name} className="w-full rounded-lg shadow-xl" />
-              )}
-            </video>
-          ) : ownedArt.imageUrl ? (
-            <img src={ownedArt.imageUrl} alt={ownedArt.name} className="w-full rounded-lg shadow-xl" />
-          ) : (
-            <div className="w-full aspect-square bg-gray-200 rounded-lg flex items-center justify-center">
-              <span className="text-white text-xl">No image available</span>
-            </div>
-          )}
+          <ArtMedia key={ownedArt.param} art={ownedArt} />
         </div>
 
         <div>

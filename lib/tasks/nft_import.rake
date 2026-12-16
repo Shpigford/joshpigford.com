@@ -127,16 +127,16 @@ namespace :nft do
     end
   end
 
-  desc "Fix IPFS URLs to use ipfs.io instead of cloudflare-ipfs.com"
+  desc "Restore IPFS URIs from legacy gateways"
   task fix_ipfs_urls: :environment do
     puts "Fixing IPFS URLs..."
     
     fixed_count = 0
     
-    OwnedArt.where("image_url LIKE ?", "%cloudflare-ipfs.com%").find_each do |art|
-      old_url = art.image_url
-      new_url = old_url.gsub('https://cloudflare-ipfs.com/ipfs/', 'https://ipfs.io/ipfs/')
-      
+    OwnedArt.where.not(image_url: nil).find_each do |art|
+      new_url = art.image_url.sub(OwnedArt::IPFS_PREFIX, 'ipfs://')
+      next if new_url == art.image_url
+
       if art.update(image_url: new_url)
         fixed_count += 1
         puts "  ✓ Fixed: #{art.name}"
@@ -335,9 +335,8 @@ namespace :nft do
       end
     end
 
-    # Convert IPFS URLs to Cloudflare gateway URLs
     image_uri = metadata['displayUri'] || metadata['thumbnailUri'] || metadata['artifactUri']
-    owned_art.image_url = convert_ipfs_url(image_uri) if image_uri
+    owned_art.image_url = image_uri if image_uri
 
     # Store external URL if available
     owned_art.external_url = metadata['externalUrl']
@@ -347,16 +346,6 @@ namespace :nft do
     owned_art.last_synced_at = Time.current
 
     owned_art.save
-  end
-
-  def convert_ipfs_url(url)
-    return url unless url&.start_with?('ipfs://')
-
-    # Extract the IPFS hash
-    ipfs_hash = url.gsub('ipfs://', '')
-
-    # Use ipfs.io gateway
-    "https://ipfs.io/ipfs/#{ipfs_hash}"
   end
 
   def fetch_objkt_contract_slug(contract_address, token_id)

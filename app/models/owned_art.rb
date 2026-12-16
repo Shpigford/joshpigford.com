@@ -10,6 +10,19 @@ class OwnedArt < ApplicationRecord
     "#{id}-#{name.parameterize}"
   end
   
+  # Keep the content ID independent of gateways that stop serving embedded images.
+  IPFS_PREFIX = %r{\A(?:ipfs://(?:ipfs/)?|https?://(?:ipfs\.io|cloudflare-ipfs\.com)/ipfs/)}
+
+  def display_image_url
+    image_url&.sub(IPFS_PREFIX, "https://gateway.pinata.cloud/ipfs/")
+  end
+
+  def thumbnail_url
+    return unless blockchain == "tezos" && image_url&.match?(IPFS_PREFIX)
+
+    "https://assets.objkt.media/file/assets-003/#{contract_address}/#{token_id}/thumb400"
+  end
+
   def attributes_list
     return [] unless metadata.present?
     
