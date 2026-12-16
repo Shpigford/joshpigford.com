@@ -43,10 +43,10 @@ export default function Layout({
             <SiteName className="mb-3 text-6xl font-light tracking-tight">Josh Pigford</SiteName>
 
             <p className="text-xl">
-              <Link href="/">Home</Link> / <Link href="/articles">Articles</Link> /{' '}
+              <Link href="/">Home</Link> /{' '}
               <Link href="/projects">Projects</Link> / <Link href="/investments">Investments</Link>{' '}
               / <Link href="/podcasts">Podcasts</Link> / <Link href="/books">Books</Link> /{' '}
-              <Link href="/art">Art</Link> / <Link href="/guestbook">Guestbook</Link>
+              <Link href="/art">Art</Link>
             </p>
           </header>
           <div className={`font-serif prose dark:prose-invert ${fullWidth ? 'max-w-full w-full' : ''}`}>

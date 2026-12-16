@@ -2,20 +2,11 @@ Rails.application.routes.draw do
   resource :registration
   resource :session
 
-  resources :articles
   resources :projects
   resources :investments
   resources :podcasts
   resources :books
   resources :toys
-
-  resources :guestbook_entries, only: [:index, :create, :destroy], path: "guestbook" do
-    member do
-      patch :approve
-      patch :reject
-      post :react
-    end
-  end
 
   resources :art, only: [:index]
   get 'art/owned/:id', to: 'art#owned_show', as: :owned_art
