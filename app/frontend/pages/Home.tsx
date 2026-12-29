@@ -24,10 +24,13 @@ export default function Home() {
             <a href="https://firstindex.com">FirstIndex</a> - Get named when buyers ask AI
           </li>
           <li>
-            <a href="https://knockoff.co">Knockoff</a> - Amazon, without the knockoffs
+            <a href="https://nurb.app">Nurb</a> - AI modeling for 3D printing
           </li>
           <li>
-            <a href="https://nurb.app">Nurb</a> - AI modeling for 3D printing
+            <a href="https://partstash.com">Partstash</a> - A parts library for people who make things
+          </li>
+          <li>
+            <a href="https://knockoff.co">Knockoff</a> - Amazon, without the knockoffs
           </li>
           <li>
             <a href="https://granite.co">Granite</a> - A vault that knows your documents
@@ -36,7 +39,7 @@ export default function Home() {
             <a href="https://keptwell.org">KeptWell</a> - Your family's medical binder, replaced
           </li>
           <li>
-            <a href="https://initialcommit.co">Initial Commit</a> - AI-native builder community
+            <a href="https://jonesy.app">Jonesy</a> - Follow people and companies across the internet
           </li>
         </ul>
         <p className="text-2xl">
