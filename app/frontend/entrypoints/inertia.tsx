@@ -11,6 +11,9 @@ type Page = ComponentType & {
 const pages = import.meta.glob<{ default: Page }>('../pages/**/*.tsx')
 
 void createInertiaApp({
+  // Rails only accepts uploaded pictures as images[], not images[0].
+  defaults: { form: { forceIndicesArrayFormatInFormData: false } },
+
   title: (title) => (title ? `${title} - Josh Pigford` : 'Josh Pigford'),
 
   resolve: async (name) => {
