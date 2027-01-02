@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website/portfolio for Josh Pigford built with Ruby on Rails 7.1, featuring content management for projects, investments, podcasts, books, and toys.
+Personal website/portfolio for Josh Pigford built with Ruby on Rails 8.1, featuring content management for projects, investments, podcasts, books, and toys.
 
 ## Essential Commands
 
