@@ -1,4 +1,8 @@
 class SessionsController < ApplicationController
+  rate_limit to: 10, within: 3.minutes, only: :create, with: -> {
+    render plain: "Too many sign-in attempts. Try again in 3 minutes.", status: :too_many_requests
+  }
+
   def new
     render inertia: "Sessions/New"
   end
